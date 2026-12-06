@@ -1029,6 +1029,26 @@ export default function App() {
             <VenueReminderBanner currentUser={currentUser} />
             <AnnouncementBar currentUser={currentUser} />
             <LocationNoticeBar currentUser={currentUser} />
+            {/* D-day 카드 */}
+            {(() => {
+              const target = new Date(2028, 10, 25); // 2028-11-25 (month 0-indexed)
+              const now = new Date();
+              const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+              const diff = Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+              const label = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-Day' : `D+${Math.abs(diff)}`;
+              return (
+                <div className="mb-3 flex items-center justify-between px-4 py-3 rounded-2xl bg-white border border-gray-100 shadow-sm">
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg">🎯</span>
+                    <div>
+                      <p className="text-xs text-gray-400 leading-none mb-0.5">임용</p>
+                      <p className="text-[11px] text-gray-400">2028. 11. 25.</p>
+                    </div>
+                  </div>
+                  <span className="text-2xl font-extrabold" style={{ color: 'var(--p-500)' }}>{label}</span>
+                </div>
+              );
+            })()}
             <DailyVocab date={date} />
             {currentUser && (
               <div className="mb-3">
