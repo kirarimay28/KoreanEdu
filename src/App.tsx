@@ -1031,10 +1031,10 @@ export default function App() {
             <LocationNoticeBar currentUser={currentUser} />
             {/* D-day 카드 */}
             {(() => {
-              const target = new Date('2028-11-25T00:00:00+09:00');
+              const target = new Date(2028, 10, 25); // 2028-11-25 (month 0-indexed)
               const now = new Date();
-              const todayKST = new Date(now.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' }));
-              const diff = Math.ceil((target.getTime() - todayKST.getTime()) / (1000 * 60 * 60 * 24));
+              const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+              const diff = Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
               const label = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-Day' : `D+${Math.abs(diff)}`;
               return (
                 <div className="mb-3 flex items-center justify-between px-4 py-3 rounded-2xl bg-white border border-gray-100 shadow-sm">
