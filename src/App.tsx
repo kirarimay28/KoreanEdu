@@ -47,6 +47,7 @@ import VenueReminderBanner from './components/Admin/VenueReminderBanner';
 import StudyRoomPanel from './components/StudyRoom/StudyRoomPanel';
 import { LITERARY_QUOTES } from './data/literaryQuotes';
 import CLCDeadlineList from './components/CLC/CLCDeadlineList';
+import SnowEffect from './components/common/SnowEffect';
 
 // ── 테마별 배경 오버레이 ──────────────────────────────────
 const OVERLAY_STYLE: React.CSSProperties = {
@@ -618,6 +619,9 @@ export default function App() {
 
       {/* ─── Theme overlay ─── */}
       <ThemeOverlay theme={currentTheme} />
+
+      {/* ─── 겨울 눈 효과 ─── */}
+      <SnowEffect />
 
       {/* ─── (legacy kept for reference, unreachable) ─── */}
       {false && <svg
