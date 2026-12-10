@@ -27,15 +27,15 @@ function rand(min: number, max: number) {
 }
 
 export default function SnowEffect() {
-  const flakes = useMemo(() => Array.from({ length: 30 }, (_, i) => ({
+  const flakes = useMemo(() => Array.from({ length: 35 }, (_, i) => ({
     id: i,
     shape: FLAKE_SHAPES[i % FLAKE_SHAPES.length],
     left: rand(0, 100),
-    size: rand(14, 34),
-    duration: rand(7, 18),
-    delay: rand(-18, 0),
+    size: rand(20, 44),
+    duration: rand(7, 17),
+    delay: rand(-17, 0),
     drift: rand(-55, 55),
-    opacity: rand(0.22, 0.60),
+    opacity: rand(0.60, 0.92),
     rotate: rand(0, 360),
     rotateDelta: rand(180, 360) * (Math.random() > 0.5 ? 1 : -1),
   })), []);
@@ -114,11 +114,7 @@ export default function SnowEffect() {
             '--rot1': `${f.rotate + f.rotateDelta}deg`,
           } as React.CSSProperties}
         >
-          <g stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none">
-            {f.shape.split(' M').filter(Boolean).map((seg, si) => (
-              <path key={si} d={si === 0 && f.shape.startsWith('M') ? `M${seg}` : `M${seg}`} />
-            ))}
-          </g>
+          <path d={f.shape} stroke="white" strokeWidth="2.2" strokeLinecap="round" fill="none" opacity={f.opacity} />
         </svg>
       ))}
     </>
