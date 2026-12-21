@@ -15,22 +15,16 @@ import QnATab from './components/QnA/QnATab';
 import CalendarTab from './components/Calendar/CalendarTab';
 import MessagesTab from './components/Messages/MessagesTab';
 import LibraryTab from './components/Library/LibraryTab';
-import TutorialTab from './components/Tutorial/TutorialTab';
-import CurriculumTab from './components/Curriculum/CurriculumTab';
-import EduTab from './components/Edu/EduTab';
 import AssignmentTab from './components/Assignment/AssignmentTab';
 import SettingsTab from './components/Settings/SettingsTab';
 import VocabStudyTab from './components/Study/VocabStudyTab';
-import MedievalTab from './components/Medieval/MedievalTab';
-import ExamPeriodTab from './components/ExamPeriod/ExamPeriodTab';
 import AdminManualTab from './components/Admin/AdminManualTab';
 import MeetingTab from './components/Meeting/MeetingTab';
-import AssistantTab from './components/Assistant/AssistantTab';
 import DateNavigator, { getKSTToday } from './components/common/DateNavigator';
 import {
   BookOpen, Wallet, CalendarCheck, CalendarDays,
   LogOut, RefreshCw, Inbox, Users, Plane, ListChecks, HelpCircle, Mail,
-  BookMarked, Menu, ChevronLeft, Map, TableProperties, Settings, X, Languages, GraduationCap, ClipboardList, Scroll, BookText, Crown, NotebookPen, Bell, Bot,
+  BookMarked, Menu, ChevronLeft, TableProperties, Settings, X, Languages, Crown, NotebookPen, Bell,
 } from 'lucide-react';
 import AppLogo from './components/common/AppLogo';
 import NameWithCrown from './components/common/NameWithCrown';
@@ -472,14 +466,8 @@ const MENU_TABS: MenuTabDef[] = [
   { id: 'vaclist',    label: '결석 명단', icon: ListChecks,    iconBg: 'bg-orange-50',  iconColor: 'text-orange-500' },
   { id: 'messages',   label: '쪽지',     icon: Mail,          iconBg: 'bg-sky-50',     iconColor: 'text-sky-500' },
   { id: 'library',    label: '도서관',   icon: BookMarked,    iconBg: 'bg-amber-50',   iconColor: 'text-amber-500' },
-  { id: 'curriculum', label: '커리큘럼', icon: GraduationCap,  iconBg: 'bg-primary-50', iconColor: 'text-primary-500' },
-  { id: 'edu',        label: '국교론',   icon: ClipboardList,  iconBg: 'bg-violet-50',  iconColor: 'text-violet-500' },
-  { id: 'medieval',    label: '중세국어', icon: Scroll,    iconBg: 'bg-amber-50',   iconColor: 'text-amber-600' },
-  { id: 'examperiod', label: '시험기간', icon: BookText,  iconBg: 'bg-primary-50', iconColor: 'text-primary-500' },
   { id: 'adminmanual', label: '방장 매뉴얼', icon: Crown,        iconBg: 'bg-amber-50',  iconColor: 'text-amber-600',  adminOnly: true },
   { id: 'meeting',     label: '회의록',     icon: NotebookPen,  iconBg: 'bg-violet-50', iconColor: 'text-violet-600', treasurerVisible: true },
-  { id: 'assistant',  label: 'AI 조교',  icon: Bot,       iconBg: 'bg-primary-50', iconColor: 'text-primary-500', ownerOnly: true },
-  { id: 'tutorial',   label: '튜토리얼', icon: Map,       iconBg: 'bg-teal-50',    iconColor: 'text-teal-500' },
   { id: 'settings',   label: '설정',     icon: Settings,  iconBg: 'bg-gray-100',   iconColor: 'text-gray-500' },
 ];
 
@@ -1009,14 +997,8 @@ export default function App() {
               {activeTab === 'vaclist'    && <VacationListTab />}
               {activeTab === 'messages'   && <MessagesTab currentUser={currentUser} />}
               {activeTab === 'library'    && <LibraryTab currentUser={currentUser} />}
-              {activeTab === 'curriculum' && <CurriculumTab currentUser={currentUser} />}
-              {activeTab === 'edu'        && <EduTab currentUser={currentUser} />}
-              {activeTab === 'medieval'    && <MedievalTab currentUser={currentUser} />}
-              {activeTab === 'examperiod' && <ExamPeriodTab currentUser={currentUser} />}
               {activeTab === 'adminmanual' && <AdminManualTab />}
               {activeTab === 'meeting'    && <MeetingTab currentUser={currentUser} />}
-              {activeTab === 'assistant'  && currentUser.username === '서연' && <AssistantTab currentUser={currentUser} />}
-              {activeTab === 'tutorial'   && <TutorialTab />}
               {activeTab === 'settings'   && (
                 <SettingsTab
                   currentUser={currentUser}
