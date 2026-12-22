@@ -1,0 +1,40 @@
+name: Delete RTDB User
+
+on:
+  workflow_dispatch:
+    inputs:
+      uid:
+        description: 'Firebase RTDB user UID to delete'
+        required: true
+        type: string
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete user data from Firebase RTDB
+        env:
+          UID: ${{ inputs.uid }}
+          RTDB: https://foryourgoal-7f49e-default-rtdb.firebaseio.com
+        run: |
+          echo "Deleting UID: $UID"
+          curl -s -X DELETE "$RTDB/app/users/$UID.json" && echo "users: deleted"
+          curl -s -X DELETE "$RTDB/app/live/$UID.json"  && echo "live: deleted"
+          curl -s -X DELETE "$RTDB/app/study/$UID.json" && echo "study: deleted"
+          curl -s -X DELETE "$RTDB/app/planner/$UID.json" && echo "planner: deleted"
+
+          # Delete posts by this uid
+          POSTS=$(curl -s "$RTDB/app/posts.json")
+          echo "$POSTS" | python3 -c "
+          import sys, json
+          posts = json.load(sys.stdin) or {}
+          uid = '$UID'
+          to_del = [k for k,v in posts.items() if v.get('uid') == uid]
+          print('Posts to delete:', to_del)
+          for pid in to_del:
+              import urllib.request
+              req = urllib.request.Request(f'$RTDB/app/posts/{pid}.json', method='DELETE')
+              urllib.request.urlopen(req)
+              print(f'Deleted post {pid}')
+          "
+          echo "Done."
