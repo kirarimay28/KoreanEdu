@@ -1,1 +1,0 @@
-{"root":["./api/analyze-meeting.ts","./api/concept-push.ts","./api/config.ts","./api/parse-schedule.ts","./api/rtdb-delete-user.ts","./api/send-push-message.ts","./api/vapid-key.ts","./api/assistant/chat.ts","./api/assistant/daily.ts","./api/assistant/weekly.ts","./api/clc/[action].ts","./api/clc/connect.ts","./api/clc/sync.ts"],"version":"6.0.3"}
