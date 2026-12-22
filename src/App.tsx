@@ -611,7 +611,7 @@ export default function App() {
       <ThemeOverlay theme={currentTheme} />
 
       {/* ─── 겨울 눈 효과 ─── */}
-      <SnowEffect />
+      {activeTab !== 'studyroom' && <SnowEffect />}
 
       {/* ─── (legacy kept for reference, unreachable) ─── */}
       {false && <svg
@@ -976,19 +976,21 @@ export default function App() {
       </header>
 
       {/* ── Main content ── */}
-      <main className="max-w-2xl mx-auto px-4 py-4" style={{ position: 'relative', zIndex: 1 }}>
+      <main className={`max-w-2xl mx-auto ${activeTab === 'studyroom' ? '' : 'px-4 py-4'}`} style={{ position: 'relative', zIndex: 1 }}>
 
         {/* Menu tab content */}
         {isMenuTab(activeTab) ? (
           <>
-            <button
-              onClick={() => handleMainNav('study')}
-              className="flex items-center gap-1.5 text-sm text-primary-600 hover:text-primary-800 transition font-medium mb-4 px-3 py-1.5 rounded-xl"
-              style={{ background: 'rgba(255,255,255,0.55)', border: '1px solid var(--theme-border-tint)' }}
-            >
-              <ChevronLeft className="w-4 h-4" />
-              로비로 돌아가기
-            </button>
+            <div className={activeTab === 'studyroom' ? 'px-4 pt-4 pb-3' : 'mb-4'}>
+              <button
+                onClick={() => handleMainNav('study')}
+                className="flex items-center gap-1.5 text-sm text-primary-600 hover:text-primary-800 transition font-medium px-3 py-1.5 rounded-xl"
+                style={{ background: 'rgba(255,255,255,0.55)', border: '1px solid var(--theme-border-tint)' }}
+              >
+                <ChevronLeft className="w-4 h-4" />
+                로비로 돌아가기
+              </button>
+            </div>
             <div key={refreshKey} className="jade-enter">
               {activeTab === 'qna'        && <QnATab currentUser={currentUser} />}
               {activeTab === 'calendar'   && <CalendarTab currentUser={currentUser} />}

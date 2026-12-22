@@ -666,7 +666,7 @@ export default function StudyRoomTab({ currentUser }: Props) {
   ];
 
   return (
-    <div style={{ background:D.bg, minHeight:'100%', padding:'0 0 32px' }}>
+    <div style={{ background:D.bg, minHeight:'100vh', padding:'0 0 32px' }}>
       {/* Sub-tab nav */}
       <div style={{ display:'flex', borderBottom:`1px solid ${D.border}`, marginBottom:16 }}>
         {SUB_TABS.map(t => (
