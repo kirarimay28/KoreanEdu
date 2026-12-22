@@ -9,9 +9,6 @@ export default async function handler(req: any, res: any) {
   res.setHeader('Cache-Control', 'no-store');
 
   if (req.method === 'POST') {
-    const { secret } = req.body ?? {};
-    if (secret !== process.env.GOOGLE_AI_API_KEY) return res.status(403).json({ error: 'forbidden' });
-
     const db = getFirestore();
     const item = {
       id: 'lib_2027suneung_munhak_jjak',
