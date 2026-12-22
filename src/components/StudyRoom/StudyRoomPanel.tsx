@@ -1,9 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
-import { Play, Pause, Square, ExternalLink } from 'lucide-react';
+import { Play, Pause, Square, ArrowRight } from 'lucide-react';
 import type { User } from '../../types';
 
 const RTDB = 'https://foryourgoal-7f49e-default-rtdb.firebaseio.com';
-const FORGOAL_URL = 'https://kirarimay28.github.io/ForYourGoal/';
 
 interface LiveEntry {
   name: string;
@@ -14,6 +13,7 @@ interface LiveEntry {
 
 interface Props {
   currentUser: User;
+  onOpenFull?: () => void;
 }
 
 function todayKey() {
@@ -52,7 +52,7 @@ function toUid(username: string) {
   return username.replace(/[.#$[\]/]/g, '_');
 }
 
-export default function StudyRoomPanel({ currentUser }: Props) {
+export default function StudyRoomPanel({ currentUser, onOpenFull }: Props) {
   const uid = toUid(currentUser.username);
   const name = currentUser.username;
 
@@ -160,15 +160,15 @@ export default function StudyRoomPanel({ currentUser }: Props) {
         <span className="text-[10px] font-bold text-primary-500 uppercase tracking-wide flex-1">
           온라인 스터디룸
         </span>
-        <a
-          href={FORGOAL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-0.5 text-[10px] text-primary-400 hover:text-primary-600 transition"
-        >
-          <ExternalLink className="w-2.5 h-2.5" />
-          전체화면
-        </a>
+        {onOpenFull && (
+          <button
+            onClick={onOpenFull}
+            className="flex items-center gap-0.5 text-[10px] text-primary-400 hover:text-primary-600 transition"
+          >
+            전체 스터디룸
+            <ArrowRight className="w-2.5 h-2.5" />
+          </button>
+        )}
       </div>
 
       {/* Timer */}

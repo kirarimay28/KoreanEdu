@@ -24,7 +24,7 @@ import DateNavigator, { getKSTToday } from './components/common/DateNavigator';
 import {
   BookOpen, Wallet, CalendarCheck, CalendarDays,
   LogOut, RefreshCw, Inbox, Users, Plane, ListChecks, HelpCircle, Mail,
-  BookMarked, Menu, ChevronLeft, TableProperties, Settings, X, Languages, Crown, NotebookPen, Bell,
+  BookMarked, Menu, ChevronLeft, TableProperties, Settings, X, Languages, Crown, NotebookPen, Bell, Timer,
 } from 'lucide-react';
 import AppLogo from './components/common/AppLogo';
 import NameWithCrown from './components/common/NameWithCrown';
@@ -39,6 +39,7 @@ import AnnouncementBar from './components/Admin/AnnouncementBar';
 import LocationNoticeBar from './components/Admin/LocationNoticeBar';
 import VenueReminderBanner from './components/Admin/VenueReminderBanner';
 import StudyRoomPanel from './components/StudyRoom/StudyRoomPanel';
+import StudyRoomTab from './components/StudyRoom/StudyRoomTab';
 import { LITERARY_QUOTES } from './data/literaryQuotes';
 import CLCDeadlineList from './components/CLC/CLCDeadlineList';
 import SnowEffect from './components/common/SnowEffect';
@@ -457,6 +458,7 @@ interface MenuTabDef {
 }
 
 const MENU_TABS: MenuTabDef[] = [
+  { id: 'studyroom',  label: '스터디룸',  icon: Timer,         iconBg: 'bg-primary-50', iconColor: 'text-primary-500' },
   { id: 'qna',        label: '질의응답', icon: HelpCircle,   iconBg: 'bg-blue-50',    iconColor: 'text-blue-500' },
   { id: 'calendar',   label: '캘린더',   icon: CalendarDays, iconBg: 'bg-primary-50', iconColor: 'text-primary-500' },
   { id: 'attendance', label: '출석부',    icon: CalendarCheck, iconBg: 'bg-emerald-50', iconColor: 'text-emerald-500' },
@@ -997,6 +999,7 @@ export default function App() {
               {activeTab === 'vaclist'    && <VacationListTab />}
               {activeTab === 'messages'   && <MessagesTab currentUser={currentUser} />}
               {activeTab === 'library'    && <LibraryTab currentUser={currentUser} />}
+              {activeTab === 'studyroom'  && <StudyRoomTab currentUser={currentUser} />}
               {activeTab === 'adminmanual' && <AdminManualTab />}
               {activeTab === 'meeting'    && <MeetingTab currentUser={currentUser} />}
               {activeTab === 'settings'   && (
@@ -1071,7 +1074,7 @@ export default function App() {
                 </div>
               </a>
             </div>
-            {currentUser && <StudyRoomPanel currentUser={currentUser} />}
+            {currentUser && <StudyRoomPanel currentUser={currentUser} onOpenFull={() => handleMenuNav('studyroom')} />}
 {activeTab === 'study' && (
               <DateNavigator date={date} onChange={setDate} />
             )}
