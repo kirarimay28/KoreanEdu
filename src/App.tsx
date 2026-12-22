@@ -975,13 +975,29 @@ export default function App() {
         </div>
       </header>
 
+      {/* ── Studyroom fullscreen overlay ── */}
+      {activeTab === 'studyroom' && (
+        <div style={{ position:'fixed', inset:0, zIndex:20, background:'#09080b', overflowY:'auto', display:'flex', flexDirection:'column' }}>
+          <div style={{ padding:'12px 16px 4px' }}>
+            <button
+              onClick={() => handleMainNav('study')}
+              style={{ display:'flex', alignItems:'center', gap:6, fontSize:12, fontWeight:700, letterSpacing:'0.06em', color:'rgba(255,255,255,0.35)', background:'transparent', border:'none', cursor:'pointer', padding:'4px 0' }}
+            >
+              <ChevronLeft style={{ width:14, height:14 }} />
+              로비로 돌아가기
+            </button>
+          </div>
+          <StudyRoomTab currentUser={currentUser} />
+        </div>
+      )}
+
       {/* ── Main content ── */}
-      <main className={`max-w-2xl mx-auto ${activeTab === 'studyroom' ? '' : 'px-4 py-4'}`} style={{ position: 'relative', zIndex: 1 }}>
+      <main className="max-w-2xl mx-auto px-4 py-4" style={{ position: 'relative', zIndex: 1 }}>
 
         {/* Menu tab content */}
-        {isMenuTab(activeTab) ? (
+        {isMenuTab(activeTab) && activeTab !== 'studyroom' ? (
           <>
-            <div className={activeTab === 'studyroom' ? 'px-4 pt-4 pb-3' : 'mb-4'}>
+            <div className="mb-4">
               <button
                 onClick={() => handleMainNav('study')}
                 className="flex items-center gap-1.5 text-sm text-primary-600 hover:text-primary-800 transition font-medium px-3 py-1.5 rounded-xl"
@@ -1001,7 +1017,6 @@ export default function App() {
               {activeTab === 'vaclist'    && <VacationListTab />}
               {activeTab === 'messages'   && <MessagesTab currentUser={currentUser} />}
               {activeTab === 'library'    && <LibraryTab currentUser={currentUser} />}
-              {activeTab === 'studyroom'  && <StudyRoomTab currentUser={currentUser} />}
               {activeTab === 'adminmanual' && <AdminManualTab />}
               {activeTab === 'meeting'    && <MeetingTab currentUser={currentUser} />}
               {activeTab === 'settings'   && (
@@ -1015,7 +1030,7 @@ export default function App() {
           </>
 
         /* Main tab content */
-        ) : (
+        ) : !isMenuTab(activeTab) ? (
           <>
             <VenueReminderBanner currentUser={currentUser} />
             <AnnouncementBar currentUser={currentUser} />
@@ -1111,7 +1126,7 @@ export default function App() {
               {activeTab === 'vocab_study' && <VocabStudyTab />}
             </div>
           </>
-        )}
+        ) : null}
       </main>
     </div>
   );
