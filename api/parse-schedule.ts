@@ -42,7 +42,7 @@ export default async function handler(req: any, res: any) {
   for (const modelName of MODELS) {
     try {
       const model = genAI.getGenerativeModel({ model: modelName, generationConfig: { maxOutputTokens: 512 } });
-      const result = await model.generateContent(parts);
+      const result = await model.generateContent(parts as any);
       const raw = result.response.text().trim();
       const match = raw.match(/\{[\s\S]*\}/);
       if (!match) throw new Error('JSON 파싱 실패: ' + raw.slice(0, 200));
