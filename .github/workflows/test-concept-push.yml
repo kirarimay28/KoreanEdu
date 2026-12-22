@@ -5,10 +5,6 @@ jobs:
   invoke:
     runs-on: ubuntu-latest
     steps:
-      - name: Seed library item
+      - name: Call concept-push
         run: |
-          RESP=$(curl -s -X POST "https://korean-edu-pink.vercel.app/api/config" \
-            -H "Content-Type: application/json" \
-            -d '{}' --max-time 30)
-          echo "Response: $RESP"
-          echo "$RESP" | grep -q '"ok":true' && echo "SUCCESS" || (echo "FAILED: $RESP"; exit 1)
+          curl -v --max-time 20 "https://korean-edu-pink.vercel.app/api/concept-push"
